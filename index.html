@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Netflux – Watch Anywhere</title>
+  <meta name="description" content="Netfluxe – Unlimited movies, TV shows and more."/>
+  <meta name="theme-color" content="#e50914"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ===== PAGE ROUTER ===== -->
+<!-- JS switches between #home and #login views -->
+
+<!-- ===== LOADER ===== -->
+<div id="loader" class="loader">
+  <div class="loader-logo">N</div>
+  <div class="loader-bar"><div class="loader-progress"></div></div>
+</div>
+
+<!-- ===== MOBILE DRAWER ===== -->
+<div class="mobile-drawer" id="mobileDrawer">
+  <div class="drawer-overlay" id="drawerOverlay"></div>
+  <div class="drawer-panel" id="drawerPanel">
+    <div class="drawer-header">
+      <span class="nav-logo">NETFLUXE</span>
+      <button class="drawer-close" id="drawerClose">✕</button>
+    </div>
+    <nav class="drawer-nav">
+      <a href="#" class="drawer-link" id="drawerHome">🏠 Home</a>
+      <a href="#" class="drawer-link">📺 TV Shows</a>
+      <a href="#" class="drawer-link">🎬 Movies</a>
+      <a href="#" class="drawer-link" id="drawerMyList">📋 My List</a>
+      <hr class="drawer-divider"/>
+      <a href="#" class="drawer-link" id="drawerProfileLink">👤 Profile</a>
+      <a href="#" class="drawer-link" id="drawerSignIn">🔐 Sign In</a>
+    </nav>
+    <div class="drawer-footer">
+      <button class="drawer-theme-btn" id="drawerThemeBtn">🌙 Toggle Theme</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== NAVBAR ===== -->
+<nav id="navbar" class="navbar">
+  <div class="nav-left">
+    <button class="hamburger" id="hamburgerBtn" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+    <a href="#" class="nav-logo" id="logoLink">NETFLUX</a>
+    <ul class="nav-links">
+      <li><a href="#" class="active" id="navHome">Home</a></li>
+      <li><a href="#">TV Shows</a></li>
+      <li><a href="#">Movies</a></li>
+      <li><a href="#" id="myListNavBtn">My List</a></li>
+    </ul>
+  </div>
+  <div class="nav-right">
+    <button class="theme-toggle" id="themeToggle" title="Toggle theme">🌙</button>
+    <div class="search-wrap">
+      <button class="search-icon-btn" id="searchToggle" aria-label="Search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </button>
+      <input type="text" id="searchInput" class="search-input" placeholder="Titles, genres…" autocomplete="off"/>
+    </div>
+    <a href="#" class="btn-signin" id="signInBtn">Sign In</a>
+    <div class="profile-wrap hidden" id="profileWrap">
+      <button class="profile-avatar" id="profileBtn"><span id="profileInitial">U</span></button>
+      <div class="profile-dropdown hidden" id="profileDropdown">
+        <div class="profile-dropdown-header">
+          <div class="profile-avatar-lg"><span id="profileInitialLg">U</span></div>
+          <div>
+            <p class="profile-name" id="profileName">User</p>
+            <p class="profile-email-sm" id="profileEmailSm"></p>
+          </div>
+        </div>
+        <hr class="profile-divider"/>
+        <button class="profile-menu-item" id="viewProfileBtn">👤 View Profile</button>
+        <button class="profile-menu-item" id="manageListBtn">📋 My List</button>
+        <button class="profile-menu-item" id="signOutBtn">🚪 Sign Out</button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ===== SEARCH OVERLAY ===== -->
+<div id="searchOverlay" class="search-overlay hidden">
+  <div class="search-header">
+    <h2>Search Results</h2>
+    <button id="closeSearch" class="close-search">✕</button>
+  </div>
+  <div id="searchResults" class="search-results-grid"></div>
+</div>
+
+<!-- ===== HOME PAGE ===== -->
+<div id="homePage">
+  <section class="hero">
+    <div class="hero-bg">
+      <img src="https://image.tmdb.org/t/p/original/xJHokMbljvjADYdit5fK5VQsXEG.jpg" alt="Hero" class="hero-img" id="heroBg"/>
+      <div class="hero-overlay"></div>
+    </div>
+    <div class="hero-content">
+      <p class="hero-tagline">Watch Anywhere. Cancel Anytime.</p>
+      <h1 class="hero-title">Unlimited Movies,<br/>TV Shows & More.</h1>
+      <p class="hero-sub">Starting at ₹149/month. No ads. No commitments.</p>
+      <div class="hero-form">
+        <input type="email" id="heroEmail" class="hero-email" placeholder="Enter your email address"/>
+        <a href="#" class="btn-hero" id="getStartedBtn">Get Started →</a>
+      </div>
+      <p class="hero-form-error" id="heroError"></p>
+    </div>
+    <div class="hero-meta"><span class="hero-badge">HD</span><span class="hero-badge">New</span></div>
+  </section>
+
+  <!-- GENRE FILTER BAR -->
+  <div class="genre-bar">
+    <div class="genre-tabs" id="genreTabs">
+      <button class="genre-tab active" data-genre="all">All</button>
+      <button class="genre-tab" data-genre="28">Action</button>
+      <button class="genre-tab" data-genre="35">Comedy</button>
+      <button class="genre-tab" data-genre="27">Horror</button>
+      <button class="genre-tab" data-genre="10749">Romance</button>
+      <button class="genre-tab" data-genre="878">Sci-Fi</button>
+      <button class="genre-tab" data-genre="16">Animation</button>
+      <button class="genre-tab" data-genre="53">Thriller</button>
+      <button class="genre-tab" data-genre="99">Documentary</button>
+    </div>
+  </div>
+
+  <main class="rows-container" id="mainContent">
+    <!-- Genre Results -->
+    <section class="movie-row hidden" id="genreResultsRow">
+      <div class="row-header"><h2 class="row-title" id="genreResultsTitle">Movies</h2><span class="row-count" id="genreResultsCount"></span></div>
+      <div class="genre-results-grid" id="genreResultsGrid"></div>
+      <div class="load-more-wrap"><button class="btn-load-more" id="loadMoreBtn">Load More</button></div>
+    </section>
+    <!-- Continue Watching -->
+    <section class="movie-row hidden" id="continueRow">
+      <div class="row-header"><h2 class="row-title">Continue Watching</h2></div>
+      <div class="row-scroll-wrap">
+        <button class="scroll-btn scroll-left" data-row="continueCards">‹</button>
+        <div class="movie-cards" id="continueCards"></div>
+        <button class="scroll-btn scroll-right" data-row="continueCards">›</button>
+      </div>
+    </section>
+    <!-- My List -->
+    <section class="movie-row hidden" id="myListRow">
+      <div class="row-header"><h2 class="row-title">My List</h2></div>
+      <div class="row-scroll-wrap">
+        <button class="scroll-btn scroll-left" data-row="myListCards">‹</button>
+        <div class="movie-cards" id="myListCards"></div>
+        <button class="scroll-btn scroll-right" data-row="myListCards">›</button>
+      </div>
+    </section>
+    <!-- Trending -->
+    <section class="movie-row" id="trendingRow">
+      <div class="row-header"><h2 class="row-title">Trending Now</h2></div>
+      <div class="row-scroll-wrap">
+        <button class="scroll-btn scroll-left" data-row="trendingCards">‹</button>
+        <div class="movie-cards" id="trendingCards"></div>
+        <button class="scroll-btn scroll-right" data-row="trendingCards">›</button>
+      </div>
+    </section>
+    <!-- Top Rated -->
+    <section class="movie-row" id="topRatedRow">
+      <div class="row-header"><h2 class="row-title">Top Rated</h2></div>
+      <div class="row-scroll-wrap">
+        <button class="scroll-btn scroll-left" data-row="topRatedCards">‹</button>
+        <div class="movie-cards" id="topRatedCards"></div>
+        <button class="scroll-btn scroll-right" data-row="topRatedCards">›</button>
+      </div>
+    </section>
+    <!-- Action -->
+    <section class="movie-row" id="actionRow">
+      <div class="row-header"><h2 class="row-title">Action Movies</h2></div>
+      <div class="row-scroll-wrap">
+        <button class="scroll-btn scroll-left" data-row="actionCards">‹</button>
+        <div class="movie-cards" id="actionCards"></div>
+        <button class="scroll-btn scroll-right" data-row="actionCards">›</button>
+      </div>
+    </section>
+    <!-- Comedy -->
+    <section class="movie-row" id="comedyRow">
+      <div class="row-header"><h2 class="row-title">Comedy</h2></div>
+      <div class="row-scroll-wrap">
+        <button class="scroll-btn scroll-left" data-row="comedyCards">‹</button>
+        <div class="movie-cards" id="comedyCards"></div>
+        <button class="scroll-btn scroll-right" data-row="comedyCards">›</button>
+      </div>
+    </section>
+    <!-- Sci-Fi -->
+    <section class="movie-row" id="scifiRow">
+      <div class="row-header"><h2 class="row-title">Sci-Fi</h2></div>
+      <div class="row-scroll-wrap">
+        <button class="scroll-btn scroll-left" data-row="scifiCards">‹</button>
+        <div class="movie-cards" id="scifiCards"></div>
+        <button class="scroll-btn scroll-right" data-row="scifiCards">›</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <p class="footer-logo">NETFLUX</p>
+      <p class="footer-copy">© 2025 Netflux · Portfolio project · Not affiliated with Netflix</p>
+    </div>
+  </footer>
+</div>
+
+<!-- ===== LOGIN PAGE ===== -->
+<div id="loginPage" class="hidden">
+  <div class="login-bg-wrap">
+    <img src="https://image.tmdb.org/t/p/original/xJHokMbljvjADYdit5fK5VQsXEG.jpg" alt=""/>
+  </div>
+  <div class="login-main">
+    <div class="login-card">
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="tabSignIn" onclick="switchAuthTab('signin')">Sign In</button>
+        <button class="auth-tab" id="tabSignUp" onclick="switchAuthTab('signup')">Sign Up</button>
+      </div>
+      <!-- Sign In -->
+      <form class="auth-form" id="signinForm" novalidate>
+        <h1 class="auth-title">Sign In</h1>
+        <div class="form-group">
+          <input type="email" id="siEmail" class="form-input" placeholder=" " autocomplete="email"/>
+          <label for="siEmail" class="form-label">Email</label>
+          <span class="form-error" id="siEmailErr"></span>
+        </div>
+        <div class="form-group">
+          <input type="password" id="siPassword" class="form-input" placeholder=" " autocomplete="current-password"/>
+          <label for="siPassword" class="form-label">Password</label>
+          <span class="form-error" id="siPasswordErr"></span>
+        </div>
+        <p class="form-global-error" id="siGlobalErr"></p>
+        <button type="submit" class="btn-auth">Sign In</button>
+        <p class="auth-switch">New to Netflux? <a onclick="switchAuthTab('signup')">Sign up now.</a></p>
+      </form>
+      <!-- Sign Up -->
+      <form class="auth-form hidden" id="signupForm" novalidate>
+        <h1 class="auth-title">Create Account</h1>
+        <div class="form-group">
+          <input type="text" id="suName" class="form-input" placeholder=" " autocomplete="name"/>
+          <label for="suName" class="form-label">Full Name</label>
+          <span class="form-error" id="suNameErr"></span>
+        </div>
+        <div class="form-group">
+          <input type="email" id="suEmail" class="form-input" placeholder=" " autocomplete="email"/>
+          <label for="suEmail" class="form-label">Email</label>
+          <span class="form-error" id="suEmailErr"></span>
+        </div>
+        <div class="form-group">
+          <input type="password" id="suPassword" class="form-input" placeholder=" " autocomplete="new-password"/>
+          <label for="suPassword" class="form-label">Password</label>
+          <span class="form-error" id="suPasswordErr"></span>
+        </div>
+        <div class="form-group">
+          <input type="password" id="suConfirm" class="form-input" placeholder=" " autocomplete="new-password"/>
+          <label for="suConfirm" class="form-label">Confirm Password</label>
+          <span class="form-error" id="suConfirmErr"></span>
+        </div>
+        <p class="form-global-error" id="suGlobalErr"></p>
+        <button type="submit" class="btn-auth">Create Account</button>
+        <p class="auth-switch">Already have an account? <a onclick="switchAuthTab('signin')">Sign in.</a></p>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MOVIE MODAL ===== -->
+<div id="movieModal" class="modal hidden" role="dialog" aria-modal="true">
+  <div class="modal-overlay" id="modalOverlay"></div>
+  <div class="modal-box">
+    <button class="modal-close" id="modalClose">✕</button>
+    <div class="modal-backdrop-wrap">
+      <img src="" alt="" class="modal-backdrop" id="modalBackdrop"/>
+      <div class="modal-backdrop-fade"></div>
+      <div class="modal-play-overlay">
+        <button class="btn-play-big" id="modalPlayBtn">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="white"><polygon points="5,3 19,12 5,21"/></svg>Play
+        </button>
+        <button class="btn-watchlist" id="modalWatchlistBtn">+ My List</button>
+      </div>
+    </div>
+    <div class="modal-body">
+      <div class="modal-left">
+        <h2 class="modal-title" id="modalTitle"></h2>
+        <div class="modal-meta" id="modalMeta"></div>
+        <p class="modal-desc" id="modalDesc"></p>
+      </div>
+      <div class="modal-right">
+        <p><span class="meta-label">Genres:</span> <span id="modalGenres"></span></p>
+        <p><span class="meta-label">Rating:</span> <span id="modalRating"></span></p>
+      </div>
+    </div>
+    <div class="modal-trailer hidden" id="modalTrailerWrap">
+      <iframe id="trailerFrame" width="100%" height="360" src="" frameborder="0" allowfullscreen allow="autoplay; encrypted-media"></iframe>
+    </div>
+    <!-- Star Rating -->
+    <div class="modal-section modal-rating-section">
+      <h3 class="modal-section-title">Your Rating</h3>
+      <div class="star-rating" id="starRating">
+        <button class="star" data-val="1">★</button>
+        <button class="star" data-val="2">★</button>
+        <button class="star" data-val="3">★</button>
+        <button class="star" data-val="4">★</button>
+        <button class="star" data-val="5">★</button>
+      </div>
+      <span class="rating-label" id="ratingLabel">Tap to rate</span>
+    </div>
+    <!-- Reviews -->
+    <div class="modal-section">
+      <h3 class="modal-section-title">Reviews <span class="review-count" id="reviewCount"></span></h3>
+      <div class="review-form">
+        <textarea class="review-input" id="reviewInput" placeholder="Write your review…" rows="3" maxlength="500"></textarea>
+        <div class="review-form-actions">
+          <span class="review-char-count" id="reviewCharCount">0 / 500</span>
+          <button class="btn-submit-review" id="submitReviewBtn" disabled>Post Review</button>
+        </div>
+      </div>
+      <div class="reviews-list" id="reviewsList"></div>
+    </div>
+    <!-- Similar Movies -->
+    <div class="modal-section">
+      <h3 class="modal-section-title">More Like This</h3>
+      <div class="similar-grid" id="similarGrid">
+        <div class="similar-skeleton"></div><div class="similar-skeleton"></div>
+        <div class="similar-skeleton"></div><div class="similar-skeleton"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PROFILE MODAL ===== -->
+<div id="profileModal" class="modal hidden" role="dialog" aria-modal="true">
+  <div class="modal-overlay" id="profileModalOverlay"></div>
+  <div class="modal-box profile-modal-box">
+    <button class="modal-close" id="profileModalClose">✕</button>
+    <div class="profile-page">
+      <div class="profile-page-header">
+        <div class="profile-avatar-xl"><span id="profileInitialXl">U</span></div>
+        <div class="profile-page-info">
+          <h2 id="profilePageName">User</h2>
+          <p id="profilePageEmail"></p>
+          <p class="profile-member-since">Member since <span id="profileJoined">2026</span></p>
+        </div>
+      </div>
+      <div class="profile-stats">
+        <div class="profile-stat"><span class="stat-num" id="statMyList">0</span><span class="stat-label">My List</span></div>
+        <div class="profile-stat"><span class="stat-num" id="statContinue">0</span><span class="stat-label">Watching</span></div>
+        <div class="profile-stat"><span class="stat-num" id="statWatched">0</span><span class="stat-label">Watched</span></div>
+      </div>
+      <h3 class="profile-section-title">Watch History</h3>
+      <div class="profile-history-grid" id="profileHistory"></div>
+    </div>
+  </div>
+</div>
+
+<script defer src="script.js"></script>
+</body>
+</html>
+
